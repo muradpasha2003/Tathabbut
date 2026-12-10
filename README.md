@@ -33,7 +33,7 @@ See [Privacy Policy](docs/PRIVACY.md), [Chrome Web Store Listing](docs/STORE_LIS
 
 ## Install Unpacked · التثبيت المحلي
 
-1. Build from source below, or extract `release/tathabbut-local-rc1-0.1.0.zip`.
+1. Build from source below, or extract `release/tathabbut-local-rc1-0.2.0.zip`.
 2. Open `chrome://extensions/` (or `brave://extensions/`).
 3. Enable **Developer mode**, click **Load unpacked**, and select `extension/dist` (or the extracted folder).
 
