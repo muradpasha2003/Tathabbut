@@ -70,3 +70,46 @@ thresholds and its own enable switch, so that:
 
 The measured cost of the axis is its false-positive rate on look-alikes, which is
 reported by `extension/src/vulgarity-axis.test.ts`.
+
+## Second revision: what the first review changed
+
+An independent review ran the first version against a set written without seeing
+the rules and found 19 false positives in 52 items (14 hiding). Six defects, each
+now fixed and each pinned by a test:
+
+1. **Substring matching.** The sexual anchors had no word boundary, so the
+   pleasure root matched inside "enjoyable" and the sex root inside
+   "nationality". Every anchor is now a whole-word match with an optional
+   definite article (`word()` in `vulgarity-axis.ts`), and the negative set
+   contains both words.
+2. **Bare bedroom mentions.** A bedroom or blanket mention fired on its own.
+   It now needs a joking marker and stays contextual, so it can only surface for
+   review.
+3. **A common word as a sarcasm cue.** The cue meaning "seriously" was enough to
+   hide sincere praise. A praise formula now needs both a comic marker and a
+   negative contrast word; the cue alone is gone.
+4. **Dead patterns.** Two formulas were written in raw spelling while
+   `normalizeForRules` strips tanwin and folds alef-maqsura, so they could never
+   match. Every pattern is now written in normalized spelling, and each rule has
+   a designated sentence that fails the suite when that rule is removed.
+5. **Tests that did not guard behaviour.** Disabling any single rule used to
+   leave every test green, and recall counted a review as a hit. Recall now
+   reports hits and review-only hits separately, and the per-rule test removes
+   one rule at a time.
+6. **A crash on non-string input.** `classifyAxis` now returns an empty result
+   for anything that is not a non-empty string.
+
+Two decisions came out of the same review:
+
+- **HIDE is opt-in.** `hideEnabled` defaults to false, so the axis can only
+  surface items for review until it has been run on real threads. Hiding needs
+  an explicit settings change.
+- **Arabizi is not covered in v1.** There are no Latin-script patterns, so
+  Arabizi recall is zero. That is a product decision recorded here and pinned by
+  a test, not an oversight.
+
+The measured result of this revision is reported by
+`extension/src/vulgarity-axis.test.ts`: zero false positives on the look-alike
+set, on a 61-sentence ordinary-text regression set, and on the pre-existing
+243-sentence benign corpus, at the cost of lower recall, with most of what it
+does catch surfacing as review rather than as a hide.
