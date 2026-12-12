@@ -1,0 +1,142 @@
+{
+ "version": "1.0.0",
+ "maintainerNote": "Edited by the maintainer, not by code. One entry per term. `kind` is `literal` (match the listed variants as whole words) or `repeat` (match a character repeated at least `min` times, so no fixed spelling has to be enumerated). `context` is `standalone` (the word alone is enough) or `needs-target` (the word is only an insult when it is aimed at somebody). `exemptIn` lists the frames where the word is ordinary vocabulary and must not fire.",
+ "contextCues": {
+  "target": [
+   "انت",
+   "انتي",
+   "انتوا",
+   "انتم",
+   "يا"
+  ],
+  "clinical": [
+   "دكتور",
+   "دكتورة",
+   "طبيب",
+   "طبيبة",
+   "طبي",
+   "الطب",
+   "علاج",
+   "فحص",
+   "مرض",
+   "استشارة",
+   "صحة",
+   "بحث",
+   "دراسة",
+   "محاضرة",
+   "عملية",
+   "تحليل"
+  ],
+  "religious": [
+   "الشيخ",
+   "فتوي",
+   "الدين",
+   "الشريعة",
+   "القران",
+   "حديث نبوي",
+   "احكام",
+   "الصلاة"
+  ],
+  "brand": [
+   "شركة",
+   "محل",
+   "ماركة",
+   "براند",
+   "تجارة",
+   "اسم تجاري"
+  ]
+ },
+ "entries": [
+  {
+   "id": "mockery.laughter-kha",
+   "axis": "mockery",
+   "kind": "repeat",
+   "char": "خ",
+   "min": 2,
+   "context": "standalone",
+   "reason": "Mocking laughter with no fixed letter count."
+  },
+  {
+   "id": "vulgar.exclamation-aha",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "احا",
+    "أحا",
+    "احه",
+    "أحه"
+   ],
+   "context": "standalone",
+   "reason": "Common Egyptian expletive of exclamation."
+  },
+  {
+   "id": "vulgar.body-term-bazzaz",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "بزاز",
+    "بزازه"
+   ],
+   "context": "standalone",
+   "exemptIn": [
+    "clinical"
+   ],
+   "reason": "Vulgar body term."
+  },
+  {
+   "id": "vulgar.body-term-teez",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "طيز",
+    "طياز"
+   ],
+   "context": "standalone",
+   "exemptIn": [
+    "clinical"
+   ],
+   "reason": "Vulgar body term."
+  },
+  {
+   "id": "vulgar.coined-badyanous",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "بضانيانوس",
+    "البضانيانوس",
+    "ابضن",
+    "تبضن",
+    "يبضن",
+    "نبضن",
+    "بضن"
+   ],
+   "context": "standalone",
+   "reason": "Coined form of the vulgar term for testicles, with its verb."
+  },
+  {
+   "id": "vulgar.coined-hankalolo",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "حنكلولو",
+    "الحنكلولو",
+    "عالحنكلولو"
+   ],
+   "context": "standalone",
+   "reason": "Coined term for the male organ.",
+   "exemptIn": [
+    "brand"
+   ]
+  },
+  {
+   "id": "vulgar.loanword-khawal",
+   "axis": "vulgar",
+   "kind": "literal",
+   "variants": [
+    "خول"
+   ],
+   "context": "needs-target",
+   "reason": "Loanword that is a slur when aimed at somebody, not in its innocent reading."
+  }
+ ]
+}

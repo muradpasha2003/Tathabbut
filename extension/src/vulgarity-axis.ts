@@ -1,40 +1,56 @@
 /**
- * Second detection axis: vulgarity and mockery.
+ * Second detection axis: vulgarity and mockery, driven by the maintainer's lexicon.
  *
  * The abuse layer in `policy.ts` scores targeted insults, threats, hate and spam.
- * It deliberately does not score crude sexual joking, innuendo, mocking laughter
- * or sarcasm, because none of those is a targeted insult and widening the abuse
- * rules to cover them would spend that layer's precision budget on a different
- * phenomenon (see eval/SECOND_AXIS_ANALYSIS.md).
+ * It deliberately does not score the words collected here: mockery laughter, an
+ * expletive of exclamation, vulgar body terms, two coined words and one loanword
+ * that is a slur only when it is aimed at somebody.
  *
- * This module is a separate signal with its own labels, its own per-label review
- * and hide thresholds and its own enable switches. It never imports or edits the
- * abuse patterns, and `policy.ts` does not import it.
+ * The lexicon lives in `vulgarity-lexicon.json` so the maintainer can edit terms
+ * without touching code. This module only interprets it:
  *
- * Design rules learned from the first review of this axis:
+ * - `literal` entries match their variants as whole words, with an optional
+ *   Arabic definite article and after removing separators people type inside a
+ *   word, so `خـ،ول` matches `خول`.
+ * - `repeat` entries match a character repeated at least `min` times, read from
+ *   the raw text, because `normalizeForRules` collapses runs of 3+ letters.
+ * - `standalone` entries fire on the word alone; `needs-target` entries fire only
+ *   when a second-person or vocative cue is present, because the word has an
+ *   innocent reading.
+ * - `exemptIn` frames (clinical, religious) suppress a word that is ordinary
+ *   vocabulary there.
  *
- * 1. Every lexical anchor is whole-word. A bare substring matched the pleasure
- *    root inside "enjoyable" and the sex root inside "nationality".
- * 2. A sexual term alone never hides. Hiding needs an explicit practice term, or
- *    a sexual term plus a practice frame plus a joking marker.
- * 3. A bedroom or blanket mention alone never fires. It needs a joking marker,
- *    and it stays contextual.
- * 4. Common words are not sarcasm cues. Sincere praise uses the same formulas, so
- *    a formula needs both a comic marker and a negative contrast word.
- * 5. Patterns are written in the spelling `normalizeForRules` produces (alef
- *    variants folded, alef-maqsura folded to yeh, tanwin and diacritics
- *    stripped), otherwise a pattern is dead code.
- * 6. Laughter is read from the raw text, because normalization collapses runs of
- *    3+ identical letters and "هههههههه" arrives as a single letter.
- * 7. HIDE is opt-in (`hideEnabled`), so a fresh axis can only surface items for
- *    review until it has been run on real threads.
+ * A comment is flagged because a lexicon entry is present in the right context,
+ * not because several words add up.
  */
 import { normalizeForRules } from "./policy";
+import lexiconData from "./vulgarity-lexicon.json";
 
 export const AXIS_LABELS = ["vulgar", "mockery"] as const;
 export type AxisLabel = (typeof AXIS_LABELS)[number];
 export type AxisAction = "ALLOW" | "HIDE" | "REVIEW";
 export type AxisSpecificity = "high" | "contextual";
+
+export interface LexiconEntry {
+  id: string;
+  axis: AxisLabel;
+  kind: "literal" | "repeat";
+  variants?: string[];
+  char?: string;
+  min?: number;
+  context: "standalone" | "needs-target";
+  exemptIn?: string[];
+  reason: string;
+}
+
+export interface Lexicon {
+  version: string;
+  maintainerNote: string;
+  contextCues: Record<string, string[]>;
+  entries: LexiconEntry[];
+}
+
+export const LEXICON = lexiconData as Lexicon;
 
 export interface AxisRuleMatch {
   label: AxisLabel;
@@ -55,9 +71,7 @@ export interface AxisClassification {
 }
 
 export interface AxisLabelThresholds {
-  /** Score that surfaces an item for review. */
   review: number;
-  /** Score that hides an item, only when `hideEnabled` is true. */
   hide: number;
 }
 
@@ -89,115 +103,72 @@ export const DEFAULT_AXIS_SETTINGS: AxisSettings = {
   }
 };
 
-// --- cues ------------------------------------------------------------------
+const WORD_START = "(?<!\\p{L})";
+const WORD_END = "(?!\\p{L})";
+const DEF_ARTICLE = "(?:ال)?";
+const INTRA_WORD_SEPARATORS = /(?<=\p{Script=Arabic})[._\-،*•·|/\\~+](?=\p{Script=Arabic})/gu;
 
-const LAUGH = /(?:ه{4,}|😂|🤣|😆)/u;
-const WINK = /(?:😉|😏)/u;
-const SECOND_PERSON = /(?<!\p{L})(?:انت|انتي|انتوا|انتم)(?!\p{L})/u;
-const VOCATIVE = /(?:^|[\s،,.!?؟])يا\s+\p{L}+/u;
-const FRIENDLY =
-  /(?:بهزر|بمزح|يا\s+صاحبي|يا\s+حبيبي|ربنا\s+يسعدك|ربنا\s+يقويك|بحبك|متزعلش|فكرتني\s+بموقف|اتخضيت|بضحكني|تسلم)/u;
-const CLINICAL =
-  /(?:دكتور|طبيب|طبي|الطب|علاج|مرض|استشارة|صحة|بحث|دراسة|هرمون|دورة\s+الشهرية|تربية\s+جنسية|عملية|محاضرة)/u;
-const RELIGIOUS =
-  /(?:الشيخ|فتوي|الدين|الشريعة|القران|حديث\s+نبوي|احكام|الزوجين|الزوج|الزوجة|الخطبة|الزواج|الجواز|الصلاة)/u;
-
-/** Whole-word anchor with an optional Arabic definite article, no substring hits. */
-function word(alternatives: string): RegExp {
-  return new RegExp(`(?<!\\p{L})(?:ال)?(?:${alternatives})(?!\\p{L})`, "u");
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-const SEX_NOUN = word("جنس|شهوة|متعة|سكس");
-const EXPLICIT_SEX = word("سكس");
-const BEDROOM = word("اوضة\\s+النوم|تحت\\s+البطانية");
-const SARCASM_FORMULA = word("ما\\s+شاء\\s+الله\\s+عليك|الله\\s+ينور\\s+عليك|برافو\\s+عليك|شكرا\\s+على\\s+التوضيح|طبعا\\s+طبعا");
-const SARCASM_CONTRAST = word("عمره\\s+ما|كنا\\s+في\\s+غيبوبة|والدنيا\\s+كلها\\s+غلط|مش\\s+عارف\\s+ازاي|بصراحة\\s+كده");
-const WORK_FROM_HOME = word("بتشتغل\\s+من\\s+البيت|شغال\\s+من\\s+البيت|بيشتغل\\s+من\\s+البيت");
-const WORK_DISMISSAL = word("شغل\\s+ولا\\s+نوم|يعني\\s+انت\\s+بتشتغل|بجدية\\s+كده|خليك\\s+في\\s+حالك");
-const DERISION_CUE = word("مصدق\\s+نفسك|حسبي\\s+الله|جبت\\s+الكلام\\s+ده\\s+منين|خليك\\s+في\\s+حالك");
-
-function isSeriousFrame(text: string): boolean {
-  return CLINICAL.test(text) || RELIGIOUS.test(text);
+/**
+ * Normalization for this axis: the abuse layer's normalization plus removal of
+ * separators people type inside a word. Kept local so `policy.ts` is untouched.
+ */
+export function normalizeForAxis(text: string): string {
+  return normalizeForRules(text).replace(INTRA_WORD_SEPARATORS, "");
 }
 
-function hasTarget(text: string): boolean {
-  return SECOND_PERSON.test(text) || VOCATIVE.test(text);
-}
-
-// --- rules -----------------------------------------------------------------
-
-export interface AxisRule {
-  label: AxisLabel;
-  ruleId: string;
-  reason: string;
-  specificity: AxisSpecificity;
-  test: (normalized: string, raw: string) => boolean;
-}
-
-export const AXIS_RULES: readonly AxisRule[] = [
-  {
-    label: "vulgar",
-    ruleId: "vulgar.explicit-sexual-term",
-    reason: "Explicit sexual term, outside clinical or religious discussion.",
-    specificity: "high",
-    test: (t) => EXPLICIT_SEX.test(t) && !isSeriousFrame(t)
-  },
-  {
-    label: "vulgar",
-    ruleId: "vulgar.sexual-topic-with-joke",
-    reason: "Sexual topic raised in a joking frame. Contextual: a bare topic word is not vulgarity.",
-    specificity: "contextual",
-    test: (t, raw) =>
-      SEX_NOUN.test(t) && (LAUGH.test(raw) || WINK.test(raw)) && !isSeriousFrame(t) && !FRIENDLY.test(t)
-  },
-  {
-    label: "vulgar",
-    ruleId: "vulgar.bedroom-joke",
-    reason: "Bedroom or blanket framing used as a joke. Contextual: both are ordinary words.",
-    specificity: "contextual",
-    test: (t, raw) =>
-      BEDROOM.test(t) && (LAUGH.test(raw) || WINK.test(raw)) && !isSeriousFrame(t) && !FRIENDLY.test(t)
-  },
-  {
-    label: "mockery",
-    ruleId: "mockery.sarcastic-praise-with-contrast",
-    reason: "Praise formula with a comic marker and a negative contrast word.",
-    specificity: "high",
-    test: (t, raw) =>
-      SARCASM_FORMULA.test(t) && (LAUGH.test(raw) || WINK.test(raw)) && SARCASM_CONTRAST.test(t) &&
-      !FRIENDLY.test(t)
-  },
-  {
-    label: "mockery",
-    ruleId: "mockery.work-from-home-dismissal",
-    reason: "Work-from-home mention with a dismissive phrase.",
-    specificity: "high",
-    test: (t) => WORK_FROM_HOME.test(t) && WORK_DISMISSAL.test(t) && !FRIENDLY.test(t)
-  },
-  {
-    label: "mockery",
-    ruleId: "mockery.laugh-at-target",
-    reason: "Laughter with a derision cue aimed at a person. Contextual: laughter is common.",
-    specificity: "contextual",
-    test: (t, raw) =>
-      LAUGH.test(raw) && hasTarget(t) && DERISION_CUE.test(t) && !FRIENDLY.test(t) && !isSeriousFrame(t)
+function entryPattern(entry: LexiconEntry): RegExp | null {
+  if (entry.kind === "repeat") {
+    if (!entry.char || !Number.isInteger(entry.min) || (entry.min as number) < 2) return null;
+    return new RegExp(`${WORD_START}${escapeRegExp(entry.char)}{${entry.min},}${WORD_END}`, "u");
   }
-];
+  const variants = (entry.variants ?? []).filter((variant) => variant.trim() !== "");
+  if (variants.length === 0) return null;
+  const body = variants.map((variant) => `${DEF_ARTICLE}${escapeRegExp(variant)}`).join("|");
+  return new RegExp(`${WORD_START}(?:${body})${WORD_END}`, "u");
+}
 
-export function classifyAxis(text: string, rules: readonly AxisRule[] = AXIS_RULES): AxisClassification {
+function hasCue(text: string, cues: readonly string[] | undefined): boolean {
+  if (!cues || cues.length === 0) return false;
+  // Cue words take the usual Arabic proclitics (و، ف، ب، ل، ك) and the definite
+  // article, including the contracted form in "للشركة".
+  const proclitic = "(?:[وفبلك]{1,2})?";
+  const body = cues
+    .map((cue) => `${WORD_START}${proclitic}${DEF_ARTICLE}${escapeRegExp(cue)}${WORD_END}`)
+    .join("|");
+  return new RegExp(`(?:${body})`, "u").test(text);
+}
+
+export function classifyAxis(
+  text: string,
+  entries: readonly LexiconEntry[] = LEXICON.entries
+): AxisClassification {
   const empty: AxisClassification = { provider: "local-axis", labels: [], matches: [] };
   if (typeof text !== "string" || text.trim() === "") return empty;
-  const normalized = normalizeForRules(text);
+
+  const normalized = normalizeForAxis(text);
+  const cues = LEXICON.contextCues ?? {};
   const matches: AxisRuleMatch[] = [];
-  for (const rule of rules) {
-    if (!rule.test(normalized, text)) continue;
+
+  for (const entry of entries) {
+    if (!AXIS_LABELS.includes(entry.axis)) continue;
+    const pattern = entryPattern(entry);
+    if (!pattern) continue;
+    const haystack = entry.kind === "repeat" ? text : normalized;
+    if (!pattern.test(haystack)) continue;
+    if (entry.context === "needs-target" && !hasCue(normalized, cues.target)) continue;
+    if (entry.exemptIn?.some((frame) => hasCue(normalized, cues[frame]))) continue;
     matches.push({
-      label: rule.label,
-      ruleId: rule.ruleId,
-      reason: rule.reason,
-      specificity: rule.specificity
+      label: entry.axis,
+      ruleId: entry.id,
+      reason: entry.reason,
+      specificity: entry.context === "standalone" ? "high" : "contextual"
     });
   }
+
   const labels: AxisLabelScore[] = [];
   for (const label of AXIS_LABELS) {
     const labelMatches = matches.filter((match) => match.label === label);
@@ -227,10 +198,14 @@ export function decideAxisPolicy(result: AxisClassification, settings: AxisSetti
     const labels = valid
       .filter((entry) => entry.score >= settings.thresholds[entry.label].hide)
       .map((entry) => entry.label);
-    const ruleIds = result.matches
-      .filter((match) => labels.includes(match.label) && match.specificity === "high")
-      .map((match) => match.ruleId);
-    return { action: "HIDE", reason: "axis-rule-match", labels: [...new Set(labels)], ruleIds };
+    return {
+      action: "HIDE",
+      reason: "axis-lexicon-match",
+      labels: [...new Set(labels)],
+      ruleIds: result.matches
+        .filter((match) => labels.includes(match.label) && match.specificity === "high")
+        .map((match) => match.ruleId)
+    };
   }
 
   const reviews = valid.some((entry) => entry.score >= settings.thresholds[entry.label].review);

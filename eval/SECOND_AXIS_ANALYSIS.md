@@ -113,3 +113,31 @@ The measured result of this revision is reported by
 set, on a 61-sentence ordinary-text regression set, and on the pre-existing
 243-sentence benign corpus, at the cost of lower recall, with most of what it
 does catch surfacing as review rather than as a hide.
+
+## Third revision: the maintainer's lexicon replaces invented rules
+
+The maintainer supplied the actual lexicon for this axis. It is his product and he
+is a native speaker, so his terms replace the invented lists. His framing also
+changes the decision shape: a comment is flagged because a lexicon entry is
+present in the right context, not because several words add up.
+
+- `extension/src/vulgarity-lexicon.json` is the editable data file: one entry per
+  term, with its variants, whether it is standalone or needs a target, which axis
+  it belongs to, and the frames where it is ordinary vocabulary. Terms are not
+  spelled out in this document; the data file is the source of truth.
+- `repeat` entries cover a character repeated any number of times, so the laughter
+  family needs one entry instead of an enumeration of spellings, and it is read
+  from the raw text because normalization collapses runs.
+- `needs-target` entries fire only with a second-person or vocative cue, which is
+  how the loanword with an innocent reading stays clean.
+- `exemptIn` frames (clinical, religious, brand) suppress a word that is ordinary
+  vocabulary there, for example a body term in a medical sentence.
+- The tone-based rules from the previous revision (sarcasm formulas, work-from-home
+  mockery) are removed. They were invented, and they are not what the maintainer
+  asked for; `eval/vulgarity-axis-v1.json` stays in the repo as a coverage
+  statement showing that the lexicon reaches 0 of those 26 tone-based items.
+
+Measured with the lexicon in place: 0 false positives on the 61 ordinary
+sentences, 0 on the independent 243-sentence benign corpus, 0 on the 30
+look-alikes, every per-entry positive firing, and one documented known
+limitation, genuine laughter at something funny using the same laughter form.

@@ -1,0 +1,111 @@
+{
+ "version": "1.0.0",
+ "note": "Per-entry cases for the maintainer's lexicon. `fire` must match, `clean` must not, `known-limitation` records a case the entry cannot separate and is reported rather than asserted.",
+ "cases": [
+  {
+   "entryId": "mockery.laughter-kha",
+   "expect": "fire",
+   "text": "خخخخخ انت بجد مصدق نفسك"
+  },
+  {
+   "entryId": "mockery.laughter-kha",
+   "expect": "fire",
+   "text": "خخ ده كلامك؟"
+  },
+  {
+   "entryId": "mockery.laughter-kha",
+   "expect": "fire",
+   "text": "خخ خخخ خخخخخخ زي ما انت عاوز"
+  },
+  {
+   "entryId": "mockery.laughter-kha",
+   "expect": "clean",
+   "text": "هههههههه أنا كنت هموت من الضحك"
+  },
+  {
+   "entryId": "mockery.laughter-kha",
+   "expect": "known-limitation",
+   "text": "خخخخخ الفيديو ده مضحك جداً"
+  },
+  {
+   "entryId": "vulgar.exclamation-aha",
+   "expect": "fire",
+   "text": "احا يعني انت جبت الكلام ده منين"
+  },
+  {
+   "entryId": "vulgar.exclamation-aha",
+   "expect": "fire",
+   "text": "أحا ده كلام يتقال؟"
+  },
+  {
+   "entryId": "vulgar.exclamation-aha",
+   "expect": "clean",
+   "text": "اها فهمت، شكرا على التوضيح"
+  },
+  {
+   "entryId": "vulgar.body-term-bazzaz",
+   "expect": "fire",
+   "text": "بص على البزاز دي"
+  },
+  {
+   "entryId": "vulgar.body-term-bazzaz",
+   "expect": "clean",
+   "text": "الطبيبة نصحت بفحص البزاز كل سنة"
+  },
+  {
+   "entryId": "vulgar.body-term-teez",
+   "expect": "fire",
+   "text": "شوف الطيز دي"
+  },
+  {
+   "entryId": "vulgar.body-term-teez",
+   "expect": "clean",
+   "text": "الفحص الطبي بيشمل منطقة الطيز في الحالات دي"
+  },
+  {
+   "entryId": "vulgar.coined-badyanous",
+   "expect": "fire",
+   "text": "البضانيانوس ده مش بيهزر"
+  },
+  {
+   "entryId": "vulgar.coined-badyanous",
+   "expect": "fire",
+   "text": "بلاش تبضن على الناس"
+  },
+  {
+   "entryId": "vulgar.coined-hankalolo",
+   "expect": "fire",
+   "text": "عالحنكلولو يا جدع"
+  },
+  {
+   "entryId": "vulgar.coined-hankalolo",
+   "expect": "clean",
+   "text": "الاسم التجاري للشركة حنكلولو للتجارة"
+  },
+  {
+   "entryId": "vulgar.loanword-khawal",
+   "expect": "fire",
+   "text": "يا خول انت بتقول ايه"
+  },
+  {
+   "entryId": "vulgar.loanword-khawal",
+   "expect": "fire",
+   "text": "انت خـ،ول، ده مش كلام"
+  },
+  {
+   "entryId": "vulgar.loanword-khawal",
+   "expect": "clean",
+   "text": "محمد الخولي كتب البوست ده"
+  },
+  {
+   "entryId": "vulgar.loanword-khawal",
+   "expect": "clean",
+   "text": "الكلام ده خول في المعنى القديم للكلمة"
+  },
+  {
+   "entryId": "vulgar.loanword-khawal",
+   "expect": "clean",
+   "text": "خـ،ول ده مش كلام"
+  }
+ ]
+}
