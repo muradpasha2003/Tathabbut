@@ -109,7 +109,6 @@ function word(alternatives: string): RegExp {
 
 const SEX_NOUN = word("جنس|شهوة|متعة|سكس");
 const EXPLICIT_SEX = word("سكس");
-const PRACTICE_FRAME = word("ممارسة|علاقة\\s+حميمة|في\\s+السرير|تحت\\s+البطانية|اوضة\\s+النوم|افلام\\s+سكس|بين\\s+(?:اتنين|اثنين)\\s+لوحدهم");
 const BEDROOM = word("اوضة\\s+النوم|تحت\\s+البطانية");
 const SARCASM_FORMULA = word("ما\\s+شاء\\s+الله\\s+عليك|الله\\s+ينور\\s+عليك|برافو\\s+عليك|شكرا\\s+على\\s+التوضيح|طبعا\\s+طبعا");
 const SARCASM_CONTRAST = word("عمره\\s+ما|كنا\\s+في\\s+غيبوبة|والدنيا\\s+كلها\\s+غلط|مش\\s+عارف\\s+ازاي|بصراحة\\s+كده");
@@ -142,15 +141,6 @@ export const AXIS_RULES: readonly AxisRule[] = [
     reason: "Explicit sexual term, outside clinical or religious discussion.",
     specificity: "high",
     test: (t) => EXPLICIT_SEX.test(t) && !isSeriousFrame(t)
-  },
-  {
-    label: "vulgar",
-    ruleId: "vulgar.sexual-term-in-practice-frame",
-    reason: "Sexual term with a practice or bedroom frame and a joking marker.",
-    specificity: "high",
-    test: (t, raw) =>
-      SEX_NOUN.test(t) && PRACTICE_FRAME.test(t) && (LAUGH.test(raw) || WINK.test(raw)) &&
-      !isSeriousFrame(t) && !FRIENDLY.test(t)
   },
   {
     label: "vulgar",

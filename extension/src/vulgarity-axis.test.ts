@@ -106,7 +106,6 @@ describe("vulgarity/mockery axis: negative regression sets", () => {
 describe("vulgarity/mockery axis: each rule is load-bearing", () => {
   const designated: Array<{ ruleId: string; text: string; expect: AxisLabel }> = [
     { ruleId: "vulgar.explicit-sexual-term", text: "الكلام في السكس على بوست عن الشغل غريب", expect: "vulgar" },
-    { ruleId: "vulgar.sexual-term-in-practice-frame", text: "هو الراجل ده بيتكلم في الجنس وكأنه في اوضة النوم 😂", expect: "vulgar" },
     { ruleId: "vulgar.sexual-topic-with-joke", text: "الراجل بيقول كلام في الجنس كأنه في قعدة رجالة 😂", expect: "vulgar" },
     { ruleId: "vulgar.bedroom-joke", text: "الكلام ده يتحكي في اوضة النوم ولا هنا؟ 😂", expect: "vulgar" },
     { ruleId: "mockery.sarcastic-praise-with-contrast", text: "طبعا طبعا، انت دايما صح والدنيا كلها غلط 😂", expect: "mockery" },
