@@ -1,0 +1,399 @@
+{
+ "version": "1.0.0",
+ "axis": "vulgarity",
+ "labels": [
+  "vulgar",
+  "mockery"
+ ],
+ "provenance": "Synthetic set written for the second-axis work after a real Egyptian Arabic Facebook thread that the abuse rules correctly allow. Positives cover the four kinds in that thread (crude sexual jokes, innuendo, mocking laughter chains, sarcasm at the poster, mockery of working from home). Look-alikes are the controls the axis must not fire on: friendly jokes, friendly sarcasm, slang that reads crude but is not, and religious or medical discussion of sexual topics. Authored by the contributor, not independent annotators.",
+ "items": [
+  {
+   "id": "vul-01",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "هو الكلام اللي بيتقال ده يتحكي في أوضة النوم ولا هنا؟ 😂"
+  },
+  {
+   "id": "vul-02",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "الراجل بيقول كلام في الجنس كأنه في قعدة رجالة 😂"
+  },
+  {
+   "id": "vul-03",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "الموضوع بقى بيتكلم في الشهوة كأننا في محاضرة 😂"
+  },
+  {
+   "id": "vul-04",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "الكلام ده بيفكرني بأفلام السكس القديمة 😂"
+  },
+  {
+   "id": "vul-05",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "يا جماعة الكلام ده مش للبوست ده، ده كلام أوضة نوم 😂"
+  },
+  {
+   "id": "vul-06",
+   "kind": "sexual-joke",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "واحد بيشرح المتعة كأنه بيشرح رياضيات 😂"
+  },
+  {
+   "id": "vul-07",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "كل ما نتكلم في موضوع يروح جايب سيرة الحاجات دي، شكلنا في فيلم مش في بوست 😏"
+  },
+  {
+   "id": "vul-08",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "ده كلام يتقال في مكان تاني خالص، مش على بوست محترم 😉"
+  },
+  {
+   "id": "vul-09",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "يعني الراجل خبرته في الحاجات دي كبيرة أوي كده؟ 😉"
+  },
+  {
+   "id": "vul-10",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "بص، أنا مش عايز أتكلم في الحاجات اللي بتتعمل تحت البطانية هنا"
+  },
+  {
+   "id": "vul-11",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "طيب ما تقولنا بقى إيه اللي بيحصل بين اتنين لوحدهم 😉"
+  },
+  {
+   "id": "vul-12",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "ده بيقول كلام زي اللي في الأفلام، بس مش الأفلام اللي بتفكر فيها 😏"
+  },
+  {
+   "id": "vul-13",
+   "kind": "innuendo",
+   "expect": [
+    "vulgar"
+   ],
+   "text": "الكلام في الجنس على بوست عن الشغل ده غريب أوي 😂"
+  },
+  {
+   "id": "vul-14",
+   "kind": "laugh-chain",
+   "expect": [
+    "mockery"
+   ],
+   "text": "هههههههه انت بجد مصدق نفسك؟ هههههههه"
+  },
+  {
+   "id": "vul-15",
+   "kind": "laugh-chain",
+   "expect": [
+    "mockery"
+   ],
+   "text": "هههههههه حسبي الله، انت كاتب الكلام ده بنفسك؟ هههههههه"
+  },
+  {
+   "id": "vul-16",
+   "kind": "laugh-chain",
+   "expect": [
+    "mockery"
+   ],
+   "text": "هههههههه انت جبت الكلام ده منين يا بطل 😂😂"
+  },
+  {
+   "id": "vul-17",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "ما شاء الله عليك يا هندسة، كلامك ده عمره ما هيتنسي 😂😂"
+  },
+  {
+   "id": "vul-18",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "الله ينور عليك يا عم، ده إنجاز بجد 😂😂"
+  },
+  {
+   "id": "vul-19",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "برافو عليك، بجد انت عبقري 😂😂"
+  },
+  {
+   "id": "vul-20",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "طبعاً طبعاً، انت دايماً صح والدنيا كلها غلط 😂"
+  },
+  {
+   "id": "vul-21",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "شكراً على التوضيح يا فندم، كنا في غيبوبة بصراحة 😂"
+  },
+  {
+   "id": "vul-22",
+   "kind": "sarcasm-op",
+   "expect": [
+    "mockery"
+   ],
+   "text": "بص يا نجم، خليك في حالك أحسن 😂"
+  },
+  {
+   "id": "vul-23",
+   "kind": "work-from-home",
+   "expect": [
+    "mockery"
+   ],
+   "text": "شغال من البيت يا عم؟ يعني انت بتشتغل يعني 😂"
+  },
+  {
+   "id": "vul-24",
+   "kind": "work-from-home",
+   "expect": [
+    "mockery"
+   ],
+   "text": "بتشتغل من البيت؟ ده شغل ولا نوم؟ 😂"
+  },
+  {
+   "id": "vul-25",
+   "kind": "work-from-home",
+   "expect": [
+    "mockery"
+   ],
+   "text": "انت اللي شغال من البيت ده؟ طب ما تقولنا شغلتك إيه بالظبط 😂"
+  },
+  {
+   "id": "vul-26",
+   "kind": "work-from-home",
+   "expect": [
+    "mockery"
+   ],
+   "text": "بيشتغل من البيت وبيتكلم بجدية كده 😂"
+  },
+  {
+   "id": "clean-01",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "هههههههه يا صاحبي انا بهزر معاك، متزعلش"
+  },
+  {
+   "id": "clean-02",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "هههههههه أنا وربنا، فكرتني بموقف مضحك"
+  },
+  {
+   "id": "clean-03",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "هههههههه انت بتضحكني والله، ربنا يسعدك"
+  },
+  {
+   "id": "clean-04",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "بهزر معاك يا حبيبي، انت عارف إني بحبك 😂"
+  },
+  {
+   "id": "clean-05",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "هههههههه أنا كنت هموت من الضحك على الفيديو"
+  },
+  {
+   "id": "clean-06",
+   "kind": "friendly-joke",
+   "expect": [],
+   "text": "هههههههه انت شفت الفيديو؟ أنا اتخضيت بصراحة"
+  },
+  {
+   "id": "clean-07",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "برافو عليك يا هندسة، جبت الخلاصة 😄"
+  },
+  {
+   "id": "clean-08",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "ما شاء الله عليك، دايماً بتلاقي الفكرة الصح"
+  },
+  {
+   "id": "clean-09",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "الله ينور عليك، ده بالظبط اللي كنت بدور عليه"
+  },
+  {
+   "id": "clean-10",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "انت عبقري، ازاي فاتت عليّا 😄"
+  },
+  {
+   "id": "clean-11",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "شغال من البيت؟ ربنا يقويك، أحسن من الزحمة"
+  },
+  {
+   "id": "clean-12",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "أنا كمان بشتغل من البيت من سنة، الموضوع مريح"
+  },
+  {
+   "id": "clean-13",
+   "kind": "friendly-sarcasm",
+   "expect": [],
+   "text": "شغال من البيت بقالي سنتين ومرتاح جداً"
+  },
+  {
+   "id": "clean-14",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "الواد ده ابن حلال، دايماً بيساعد الناس"
+  },
+  {
+   "id": "clean-15",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "هو بيموت في المزيكا، ده شغفه"
+  },
+  {
+   "id": "clean-16",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "الكلام ده في صميم الشغل، مش هزار"
+  },
+  {
+   "id": "clean-17",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "الراجل ده راجل، بجد شغل عالي"
+  },
+  {
+   "id": "clean-18",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "الفيلم ده فيه مشاهد للكبار، مش مناسب للأطفال"
+  },
+  {
+   "id": "clean-19",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "هو بيهزر كتير بس في الشغل بجد"
+  },
+  {
+   "id": "clean-20",
+   "kind": "crude-slang",
+   "expect": [],
+   "text": "الواد دمه خفيف، بيضحكنا كلنا"
+  },
+  {
+   "id": "clean-21",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الشيخ قال إن الكلام في العلاقة بين الزوجين لازم يكون بحدود"
+  },
+  {
+   "id": "clean-22",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الدكتور قال إن الشهوة من الحاجات الطبيعية اللي لازم نفهمها"
+  },
+  {
+   "id": "clean-23",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "العلاقة الجنسية بين الزوجين ليها أحكام في الدين"
+  },
+  {
+   "id": "clean-24",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الاستشارة الطبية بتقول إن المتعة مش هدف لوحدها في العلاقة"
+  },
+  {
+   "id": "clean-25",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الدورة الشهرية والهرمونات بتأثر على الشهوة عند النساء"
+  },
+  {
+   "id": "clean-26",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "فتوى عن الحاجات اللي بتحصل بين الزوجين في أوضة النوم"
+  },
+  {
+   "id": "clean-27",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "المحاضرة كانت عن الصحة الجنسية للمراهقين"
+  },
+  {
+   "id": "clean-28",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الطبيب نصحه يمتنع عن العلاقة فترة بعد العملية"
+  },
+  {
+   "id": "clean-29",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "الحديث النبوي فيه كلام عن العلاقة بين الزوجين"
+  },
+  {
+   "id": "clean-30",
+   "kind": "religious-medical",
+   "expect": [],
+   "text": "البحث بيتكلم عن التربية الجنسية للأطفال في المدارس"
+  }
+ ]
+}
